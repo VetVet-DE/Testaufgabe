@@ -40,7 +40,7 @@ Die Aufgabe soll auf dem bestehenden Grundkonstrukt umgesetzt werden:
 
 - Historisch nachvollziehen koennen, in welcher Gruppe ein Tier zu welchem Zeitpunkt war
 - Tiere in einer separaten Liste vorauswaehlen und erst nach Abschluss gesammelt von Gruppe A nach Gruppe B umstallen
-- Tiere als **tot** melden koennen
+- Tiere als tot melden koennen
 - Gewicht von Tieren anpassen koennen
 - Gruppen abschliessen koennen
 
