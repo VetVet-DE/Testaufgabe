@@ -5,7 +5,7 @@ Alles laeuft in Docker: Frontend (Angular), Backend (Plain PHP), Reverse Proxy (
 
 ## Architektur
 
-- `nginx`: zentraler Entry Point auf Port `80`
+- `nginx`: zentraler Entry Point (extern erreichbar auf Port `8080`)
 - `frontend`: Angular Dev Server
 - `backend`: Plain PHP API mit PDO/MariaDB
 - `db`: MariaDB mit automatischer Initialisierung aus SQL-Dateien
@@ -23,6 +23,24 @@ Alles laeuft in Docker: Frontend (Angular), Backend (Plain PHP), Reverse Proxy (
 
 - Docker Desktop (inkl. Docker Compose Plugin)
 
-Die Initialdaten der Datenbank sind als SQL-Dateien im Repository enthalten.
-Nach `docker compose up -d --build` steht dieselbe Ausgangssituation bereit.
+## Transportabilitaet
+
+Die Initialdaten der Datenbank liegen als SQL-Dateien im Repository unter `database/init/`.
+
+## Anforderungen an Bewerber
+
+Die Aufgabe soll auf dem bestehenden Grundkonstrukt umgesetzt werden:
+
+- Tiere bei einem Landwirt/Gruppe **ausstallen** koennen
+- Tiere bei einem anderen Landwirt/Gruppe **einstallen** koennen
+- Datenbankstruktur und Datenzugriffe sinnvoll **optimieren**
+- Eine klare, gut benutzbare und saubere **Oberflaeche** erstellen
+
+## Zusatzanforderungen (Extra-Punkte)
+
+- Historisch nachvollziehen koennen, in welcher Gruppe ein Tier zu welchem Zeitpunkt war
+- Tiere in einer separaten Liste vorauswaehlen und erst nach Abschluss gesammelt von Gruppe A nach Gruppe B umstallen
+- Tiere als **tot** melden koennen
+- Gewicht von Tieren anpassen koennen
+- Gruppen abschliessen koennen
 
