@@ -1,0 +1,48 @@
+.page {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.select {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.5rem;
+}
+
+.from-farmer {
+  margin-top: 1rem;
+}
+
+.group-headline {
+  margin-top: 0.75rem;
+}
+
+.cattle-list {
+  margin-top: 0.5rem;
+}
+
+.cattle-item {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+

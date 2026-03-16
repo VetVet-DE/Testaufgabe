@@ -1,0 +1,16 @@
+# Environment
+.env
+
+# Node / Angular
+frontend/node_modules
+frontend/dist
+frontend/.angular
+
+# Docker data
+database/dumps
+
+# IDE / OS
+.vscode
+Thumbs.db
+Desktop.ini
+

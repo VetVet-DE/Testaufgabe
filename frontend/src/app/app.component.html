@@ -1,0 +1,57 @@
+<main class="page">
+  <h1>Testaufgabe: Angular + PHP + MariaDB</h1>
+
+  <section *ngIf="loading" class="card">Lade Daten...</section>
+
+  <section *ngIf="error && !loading" class="card error">
+    {{ error }}
+  </section>
+
+  <section *ngIf="!loading && !error" class="card">
+    <h2>API Health</h2>
+    <p>Status: <strong>{{ health?.status }}</strong></p>
+    <p>Zeit: {{ health?.timestamp }}</p>
+  </section>
+
+  <section *ngIf="!loading && !error" class="card">
+    <h2>Aktueller Benutzer (Landwirt)</h2>
+
+    <label class="label" for="farmer-select">Landwirt auswaehlen</label>
+    <select
+      id="farmer-select"
+      [value]="selectedFarmerName"
+      (change)="onFarmerChange($event)"
+      class="select"
+    >
+      <option *ngFor="let farmer of farmers" [value]="farmer.name">
+        {{ farmer.name }}
+      </option>
+    </select>
+
+    <p class="from-farmer">
+      Von-Landwirt: <strong>{{ selectedFarmerName }}</strong>
+    </p>
+
+    <h3>Gruppen und Rinderanzahl</h3>
+    <ul *ngIf="selectedFarmer?.groups?.length; else noGroups">
+      <li *ngFor="let group of selectedFarmer?.groups">
+        <div class="group-headline">
+          <strong>{{ group.name }}</strong> - {{ group.cattleCount }} Rinder
+        </div>
+        <ul class="cattle-list">
+          <li *ngFor="let cow of group.cattle" class="cattle-item">
+            <span>{{ cow.ohrnummer }}</span>
+            <span>Geb.: {{ cow.gebDatum }}</span>
+            <span>Geschlecht: {{ cow.geschlecht }}</span>
+            <span>Einstall.: {{ cow.einstalldatum }}</span>
+            <span>Ausstall.: {{ cow.ausstalldatum ?? '-' }}</span>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <ng-template #noGroups>
+      <p>Keine Gruppen hinterlegt.</p>
+    </ng-template>
+  </section>
+</main>
+
